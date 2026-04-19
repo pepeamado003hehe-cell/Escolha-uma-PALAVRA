@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            background-color: grey;
+            text-align: center;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>PALAVRAS</h1>
+
+    <div>
+        <input type="text" placeholder="Palavra" id="palavra">
+
+        <button onclick="salvar()">
+            Save
+        </button>
+    </div>
+
+    <script>
+function salvar() {
+    let word = document.getElementById("palavra").value;
+
+    if (word == "") {
+        alert("Digite uma palavra!");
+        return;
+    }
+
+    let palavras;
+
+    try {
+        palavras = JSON.parse(localStorage.getItem("Words")) || [];
+    } catch {
+        palavras = [];
+    }
+
+    if (palavras.includes(word)) {
+        alert("Essa palavra já está salva!");
+        return;
+    }
+
+    palavras.push(word);
+
+    localStorage.setItem("Words", JSON.stringify(palavras));
+
+    alert("Palavra salva com sucesso!");
+}
+</script>
